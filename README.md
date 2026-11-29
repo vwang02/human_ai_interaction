@@ -1,18 +1,15 @@
-# Final project: [How ChatGPT Prompt Topics Vary Across Time of Day in California]
+# Final project: How ChatGPT Prompt Topics Vary Across Time of Day in California
 
-Use this repository for your COMPSS 211A team project. Replace the bracketed
-prompts as your project develops. A reader should eventually be able to use
-this README to reproduce your work and use the project website to understand
-your question, evidence, interpretation, and limitations.
+COMPSS 211A | University of California, Berkeley
 
 ## Project overview
 
-- **Research question:** [What are you trying to learn?]
-- **Team members:** [Names]
-- **Unit of analysis:** [What does one row or document represent?]
-- **Data source:** [Where do the data come from?]
-- **Main result:** [Complete this after the analysis.]
-- **Important limitation:** [Complete this as soon as you identify one.]
+- **Research question:** How do the primary purposes of English-language ChatGPT prompts (life, work, study, or unclear) vary across different times of day in California?
+- **Team members:** Iris Lang, Yunchuan Wang, Mengyuan Dong, and Ning Ding.
+- **Unit of analysis:** One English-language user prompt per retained conversation, identified by a unique conversation_hash.
+- **Data source:** https://huggingface.co/datasets/allenai/WildChat-1M
+- **Main result:** Preliminary results: the prepared dataset contains 1,091 prompts. Evening has the largest observed count (322), followed by morning (313), afternoon (281), and night (175). Among the first 341 Gemini-labeled prompts, study is the most common purpose (209; 61.3%). The full-sample comparison of prompt purposes is pending.
+- **Important limitation:** The recorded timestamp is the first assistant completion time, not the exact time of the user request. The sample is not necessarily representative of California ChatGPT users, and the Gemini labels have not yet been independently validated.
 
 ## Start here
 
@@ -118,10 +115,10 @@ A simple notebook-first workflow is:
 
 Replace this example with your actual files:
 
-1. `[data-access step or script]`
-2. `[preparation notebook or script]`
-3. `[analysis notebook]`
-4. `[figure or table step]`
+1. Obtain the WildChat-1M data and run import.ipynb to reconstruct the prepared dataset. This notebook is referenced by the labeling code but has not yet been verified for reproducibility. Alternatively, begin with the existing california_english_prompts_1091.csv if authorized to access it.
+2. Use the prepared dataset and the four existing input files, data/final_data_1of4.csv through data/final_data_4of4.csv (341, 250, 250, and 250 rows). These contain Pacific Time timestamps and the four time-period labels. The exact code used to create the chunks still needs to be documented.
+3. Run gemini_labeling.ipynb using the course Python environment. The notebook expects import.ipynb and data/ at the project root and reads the four chunk files from data/. Set GEMINI_API_KEY in the local environment or a private .env file at the project root. Run the labeling cells for the four chunks using gemini-3.5-flash-lite. The notebook writes labeled CSVs to data/gemini label/ and resumes from existing results. Chunk 1 is complete in the available files; the outputs for chunks 2–4 remain to be confirmed. Reuse existing labeled files rather than making unnecessary API calls.
+4. After all labels are available, combine the labeled chunks, check that each conversation appears once, validate a sample of labels manually, and calculate counts and within-period percentages for life, work, study, and unclear. Save public-safe figures and tables for docs/index.md in docs/assets/. The final analysis notebook or script and its run instructions are still to be completed.
 
 ## Working together with GitHub
 
@@ -158,19 +155,19 @@ not blindly choose “ours” or “theirs.”
 
 Complete this section during the repository-setup lab.
 
-- **Who may merge pull requests?** [Decision]
-- **Who currently owns each notebook?** [Decision]
-- **Where will the team record tasks?** [Decision]
-- **How will the team review code it did not write?** [Decision]
-- **What is the next task, and who owns it?** [Decision]
+- **Who may merge pull requests?** Proposed: any teammate after at least one other teammate has reviewed and approved the changes. Final agreement to be confirmed.
+- **Who currently owns each notebook?** Notebook ownership is to be confirmed by the team. Record the assigned owners of import.ipynb, gemini_labeling.ipynb, and the final analysis notebook before editing.
+- **Where will the team record tasks?** Proposed: GitHub Issues, with coordination through the team communication channel. Final agreement to be confirmed.
+- **How will the team review code it did not write?** Proposed: review pull requests, check the logic and data handling, and rerun relevant notebook cells or verify their outputs before approving changes.
+- **What is the next task, and who owns it?** Confirm or complete Gemini labeling for chunks 2–4, validate the labels against human judgments, and compare the purpose distributions across time periods. Task owners are to be confirmed by the team.
 
 ## Data and privacy
 
-- **Source and access method:** [URL, API, archive, or other source]
-- **Coverage:** [Dates, filters, sample, and exclusions]
-- **What may be committed:** [Small public files, derived files, or none]
-- **What must stay outside GitHub:** [Restricted, identifying, or large files]
-- **How a new reader can obtain or reconstruct the data:** [Instructions]
+- **Source and access method:** https://huggingface.co/datasets/allenai/WildChat-1M, The prepared data are stored locally in california_english_prompts_1091.csv and four chunk CSVs. Gemini API is used to assign one primary-purpose label (life, work, study, or unclear) to each prompt using the instructions in gemini_labeling.ipynb.
+- **Coverage:** The current prepared sample contains 1,091 English-language prompts associated with California, United States, with recorded Pacific Time timestamps from April 8 to May 16, 2023. Each retained conversation has a unique conversation hash. The four periods are night (00:00–05:59), morning (06:00–11:59), afternoon (12:00–17:59), and evening (18:00–23:59). The original sampling procedure, upstream dataset revision, and additional exclusions need to be confirmed from import.ipynb.
+- **What may be committed:** Analysis code, sanitized notebooks, classification instructions, aggregate statistics, and non-identifying derived tables and figures, subject to applicable data-use requirements.
+- **What must stay outside GitHub:** API keys, .env files, raw prompt text, potentially identifying or sensitive information, restricted files, and large datasets. The input and labeled CSVs contain original prompt text and should remain local unless public sharing is explicitly permitted and reviewed. Notebook outputs must also be checked for sensitive content. Before further API labeling, confirm that transmitting prompt text to Gemini is permitted.
+- **How a new reader can obtain or reconstruct the data:** Access WildChat-1M through Hugging Face and follow the import and preparation steps described in the current run order. Authorized readers can use the prepared CSVs to reproduce the descriptive counts and run gemini_labeling.ipynb with a permitted Gemini API key to generate labels. The original import procedure and dataset revision still need to be documented. Retain the existing labels and prompt_sha256 values to support reproducibility; new API runs may not produce identical labels.
 
 Never commit passwords, API keys, tokens, `.env` files, private data, or files
 you do not have permission to share. The template ignores `data/raw/` and
@@ -181,12 +178,12 @@ commit.
 
 Complete this section as the analysis develops.
 
-- **Main finding:** [Result with the relevant unit, count, or metric]
-- **Evidence:** [Notebook, figure, or table that supports it]
-- **Validation:** [Check, baseline, comparison, or inspected examples]
-- **Limitations:** [Where the evidence or method can fail]
-- **Strongest claim supported:** [A bounded conclusion]
-- **Claim not supported:** [A tempting conclusion the project cannot make]
+- **Main finding:** In the full prepared sample (N = 1,091), evening accounts for 322 prompts (29.5%), morning 313 (28.7%), afternoon 281 (25.8%), and night 175 (16.0%). In the first labeled chunk (n = 341), Gemini assigns 209 prompts to study (61.3%), 88 to life (25.8%), 27 to work (7.9%), and 17 to unclear (5.0%). Study is the most common assigned purpose in every time period in this chunk, with the highest within-period share in the afternoon (66 of 92; 71.7%). These purpose results are preliminary and do not describe the full sample.
+- **Evidence:** california_english_prompts_1091.csv supports the full-sample time-period counts. gemini_labeling.ipynb documents the classification method, and data/gemini label/final_data_1of4_labeled.csv supports the first-chunk purpose counts and cross-tabulation. Final tables and figures will be added to the website after the remaining analyses.
+- **Validation:** The four input chunks were checked against the prepared dataset and contain exactly 1,091 rows in total, with no duplicate conversation hashes. The first labeled chunk matches its input and contains 341 valid category labels. The two available copies of the first labeled chunk are identical and must not be counted twice. Independent human review of a sample of Gemini labels, including ambiguous cases, is still needed to assess classification quality.
+- **Limitations:** The recorded timestamps are proxies based on first assistant completion times. Geographic metadata may not identify a user's residence, and conversation-level records do not necessarily represent distinct users. WildChat-1M and the retained sample may be affected by selection bias. Gemini may misclassify short, ambiguous, or multi-purpose prompts, and only the first 341 labels are currently confirmed. No full-sample statistical comparison or independent assessment of label accuracy has yet been completed.
+- **Strongest claim supported:** Within the prepared sample, evening contains the largest observed number of prompts. Within the first labeled chunk, study is the most frequent Gemini-assigned purpose in all four time periods.
+- **Claim not supported:** The current evidence does not establish that time of day causes changes in prompt purposes, that all California ChatGPT users are most active in the evening, or that the observed purpose differences apply to the full sample or the wider population.
 
 ## Final project website
 

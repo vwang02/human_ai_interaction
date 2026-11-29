@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page.title | default: site.title }}</title>
+
+    <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <div class="eyebrow">
+                UC BERKELEY · COMPSS 211A
+            </div>
+
+            <h1>AI Use Across the Day</h1>
+
+            <p class="subtitle">
+                Exploring how ChatGPT prompt topics vary
+                by local time in California.
+            </p>
+
+            <p class="team">
+                Iris Lang · Yunchuan Wang · Mengyuan Dong · Ning Ding
+            </p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#research">Research</a>
+            <a href="#data">Data</a>
+            <a href="#methods">Methods</a>
+            <a href="#findings">Findings</a>
+            <a href="#limitations">Limitations</a>
+            <a href="#reproducibility">Reproducibility</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        {{ content }}
+    </main>
+
+    <footer>
+        <p>COMPSS 211A · Computational Social Science</p>
+        <p>University of California, Berkeley · Fall 2026</p>
+
+        <a href="https://github.com/vwang02/human_ai_interaction">
+            View GitHub Repository
+        </a>
+    </footer>
+
+</body>
+
+</html>

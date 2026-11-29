@@ -215,15 +215,6 @@ Because the number of prompts differs across time
 periods, we also compare the proportion of each
 question type within each period.
 
-<figure>
-    <img src="assets/topic_proportions_by_time.png"
-         alt="Question type proportions by time of day">
-    <figcaption>
-        Figure 4. Percentage distribution of question
-        types within each time period (N = 341).
-    </figcaption>
-</figure>
-
 Study-related prompts were the most common category
 across all four time periods:
 

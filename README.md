@@ -1,4 +1,4 @@
-# Final project: [working title]
+# Final project: [How ChatGPT Prompt Topics Vary Across Time of Day in California]
 
 Use this repository for your COMPSS 211A team project. Replace the bracketed
 prompts as your project develops. A reader should eventually be able to use

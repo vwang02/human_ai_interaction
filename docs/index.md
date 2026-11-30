@@ -1,26 +1,16 @@
-
 ---
 layout: default
 title: "AI Use Across the Day"
 ---
 
-<div class="metrics">
-    <div class="metric">
-        <span class="metric-value">100,000</span>
-        <span class="metric-label">Initial Records</span>
-    </div>
-    <div class="metric">
-        <span class="metric-value">1,091</span>
-        <span class="metric-label">Eligible Prompts</span>
-    </div>
-    <div class="metric">
-        <span class="metric-value">4</span>
-        <span class="metric-label">Time Periods</span>
-    </div>
-</div>
+# AI Use Across the Day
+
+**Team:** Iris Lang, Yunchuan Wang, Mengyuan Dong, and Ning Ding
+
+Study was the most common category in all four time periods in a day, and it made up the largest share in the afternoon. Life-related prompts made up their largest share in the evening.
 
 ## 1. Research Question and Motivation
-{: #research}
+
 
 <div class="callout">
     <strong>Research Question</strong>
@@ -42,7 +32,7 @@ We investigate whether patterns like these appear
 in real conversations.
 
 ## 2. Data
-{: #data}
+
 
 We use the [WildChat-1M dataset](https://huggingface.co/datasets/allenai/WildChat-1M),
 a publicly available dataset of real-world ChatGPT conversations.
@@ -77,7 +67,7 @@ Location information may also be incomplete or inaccurate,
 and the dataset does not represent all California residents.
 
 ## 3. Methods
-{: #methods}
+
 
 ### Time-of-Day Analysis
 
@@ -129,7 +119,7 @@ number of prompts differs across time periods.
 are currently in progress.
 
 ## 4. Findings
-{: #findings}
+
 
 ### Finding 1: Evening and Morning Have the Largest Shares of Prompts
 
@@ -251,7 +241,7 @@ needed before drawing final conclusions.
 <!-- Discuss classification errors and ambiguous prompts. -->
 
 ## 5. Interpretation and Limitations
-{: #limitations}
+
 
 ### What Can We Conclude?
 
@@ -274,16 +264,16 @@ establish whether prompt topics vary throughout the day.
   change the assigned time period for 4.7% of prompts.
 
 - **Representativeness:** Our sample does not represent
-  all ChatGPT users or all California residents.
+  all ChatGPT users or all California residents; as a 3rd party free service, we expect users to avoid sending business or sensitive information.
 
 - **Location accuracy:** Recorded geographic information
-  may be incomplete or inaccurate.
+  may be incomplete or inaccurate; since ChatGPT is not available in all regions, it is possible that some users would use internet proxies to connect from places like California.
 
 - **Repeated users:** Multiple conversations may come
   from the same individual.
 
 - **Classification uncertainty:** Prompt topics may be
-  ambiguous or overlap across categories.
+  ambiguous or overlap across categories; the use of Gemini labeling is also a constraint due to API rate limits. We sliced the 1,091 valid responses into chunks of 341, 250, 250, and 250. Gemini took 42 minutes to label the first chunk of 341 responses, so we decided to adopt only this first chunk.
 
 ### Social Science Implications
 
@@ -308,7 +298,7 @@ the purposes of AI use change throughout the day.
 <!-- Update this conclusion with final topic findings. -->
 
 ## 7. Reproducibility
-{: #reproducibility}
+
 
 The project code and environment are available in our
 [GitHub repository](https://github.com/vwang02/human_ai_interaction).

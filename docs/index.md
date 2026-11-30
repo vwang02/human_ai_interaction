@@ -115,8 +115,7 @@ We will compare topic percentages within each period
 rather than relying only on raw counts, because the
 number of prompts differs across time periods.
 
-**Status:** Topic classification and evaluation
-are currently in progress.
+
 
 ## 4. Findings
 

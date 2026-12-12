@@ -1,4 +1,3 @@
-
 ---
 layout: default
 title: "AI Use Across the Day"

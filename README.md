@@ -235,8 +235,6 @@ Access to this file is subject to applicable data-use and privacy requirements.
 
 The archived file contains 341 labeled prompts and is the basis of the purpose analysis reported on the website.
 
-Two identical copies of the first labeled batch were identified during the data audit. Only one copy should be used in the analysis.
-
 Reusing the archived labels avoids unnecessary API calls and preserves the classification results used in the final project.
 
 A Gemini API key is not required to calculate descriptive statistics from existing classification results.

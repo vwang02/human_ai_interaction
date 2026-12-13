@@ -395,10 +395,12 @@ Re-running the original Gemini classification may require authorized data access
 
 | Team Member | Contributions |
 |---|---|
-| Iris Lang | To be confirmed |
-| Yunchuan Wang | To be confirmed |
-| Mengyuan Dong | To be confirmed |
-| Ning Ding | To be confirmed |
+| Iris Lang | Data preparation and cleaning, California and English-language filtering, final presentation preparation, and overall quality assurance. |
+| Yunchuan Wang | Timestamp conversion, time-period grouping, exploratory data analysis, and creation of all data visualizations. |
+| Mengyuan Dong | Text analysis, Gemini-based prompt classification, topic comparison across time periods, and contributions to the website content in `index.md`. |
+| Ning Ding | Website development and deployment, supporting data processing and analysis code, integration of research findings, and final website revisions. |
+
+All team members contributed to the research design, interpretation of findings, and collaborative discussions throughout the project.
 
 ### AI Use Disclosure
 
